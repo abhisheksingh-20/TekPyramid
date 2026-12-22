@@ -1,0 +1,469 @@
+1. Java Program to Find the Frequency of Elements in an Array
+Approach: Use LinkedHashMap to store each element and its frequency. It also preserves insertion order.
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class ArrayFrequency {
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 10, 30, 20, 10, 40};
+
+        Map<Integer, Integer> frequency = new LinkedHashMap<>();
+
+        for (int num : arr) {
+            frequency.put(num, frequency.getOrDefault(num, 0) + 1);
+        }
+
+        for (Map.Entry<Integer, Integer> entry : frequency.entrySet()) {
+            System.out.println(entry.getKey() + " occurs "
+                    + entry.getValue() + " times");
+        }
+    }
+}
+
+Output:
+10 occurs 3 times
+20 occurs 2 times
+30 occurs 1 times
+40 occurs 1 times
+
+Time Complexity: O(n) average.
+2. Java Program to Left Rotate the Elements in an Array by 2
+Approach: Store the first two elements temporarily and shift the remaining elements towards the left.
+import java.util.Arrays;
+
+public class LeftRotation {
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30, 40, 50};
+
+        int k = 2;
+        int n = arr.length;
+
+        k = k % n;
+
+        int[] temp = new int[k];
+
+        for (int i = 0; i < k; i++) {
+            temp[i] = arr[i];
+        }
+
+        for (int i = k; i < n; i++) {
+            arr[i - k] = arr[i];
+        }
+
+        for (int i = 0; i < k; i++) {
+            arr[n - k + i] = temp[i];
+        }
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+Output:
+[30, 40, 50, 10, 20]
+
+Time Complexity: O(n).
+3. Java Program to Right Rotate the Elements in an Array by 2
+Approach: Store the last two elements temporarily and shift the remaining elements towards the right.
+import java.util.Arrays;
+
+public class RightRotation {
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30, 40, 50};
+
+        int k = 2;
+        int n = arr.length;
+
+        k = k % n;
+
+        int[] temp = new int[k];
+
+        for (int i = 0; i < k; i++) {
+            temp[i] = arr[n - k + i];
+        }
+
+        for (int i = n - k - 1; i >= 0; i--) {
+            arr[i + k] = arr[i];
+        }
+
+        for (int i = 0; i < k; i++) {
+            arr[i] = temp[i];
+        }
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+Output:
+[40, 50, 10, 20, 30]
+
+Time Complexity: O(n).
+4. Java Program to Print the Duplicate Elements from an Array
+Approach: Use a HashSet to track elements already encountered and another set to avoid printing duplicates repeatedly.
+import java.util.HashSet;
+import java.util.Set;
+
+public class DuplicateElements {
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30, 10, 40, 20, 50};
+
+        Set<Integer> seen = new HashSet<>();
+        Set<Integer> duplicates = new HashSet<>();
+
+        for (int num : arr) {
+
+            if (!seen.add(num)) {
+                duplicates.add(num);
+            }
+        }
+
+        System.out.println("Duplicate elements: " + duplicates);
+    }
+}
+
+Output:
+Duplicate elements: [20, 10]
+
+Time Complexity: O(n) average.
+5. Java Program to Remove the Duplicate Elements from an Array
+Approach: Use LinkedHashSet to remove duplicates while maintaining the original insertion order.
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class RemoveDuplicates {
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30, 10, 40, 20, 50};
+
+        Set<Integer> set = new LinkedHashSet<>();
+
+        for (int num : arr) {
+            set.add(num);
+        }
+
+        int[] result = new int[set.size()];
+
+        int index = 0;
+
+        for (int num : set) {
+            result[index++] = num;
+        }
+
+        System.out.println("Array after removing duplicates: "
+                + Arrays.toString(result));
+    }
+}
+
+Output:
+Array after removing duplicates: [10, 20, 30, 40, 50]
+
+Time Complexity: O(n) average.
+6. Java Program to Print the Largest Element in an Integer Array Without Using a Sorting Algorithm
+Approach: Initialize the largest variable with the first array element and compare it with every subsequent element.
+public class LargestElement {
+    public static void main(String[] args) {
+
+        int[] arr = {45, 12, 89, 34, 67, 100};
+
+        int largest = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+
+            if (arr[i] > largest) {
+                largest = arr[i];
+            }
+        }
+
+        System.out.println("Largest element: " + largest);
+    }
+}
+
+Output:
+Largest element: 100
+
+Time Complexity: O(n).
+7. Java Program to Print the Second Largest Element Without Using a Sorting Algorithm
+Approach: Maintain two variables: largest and secondLargest. Consider distinct values only.
+public class SecondLargest {
+    public static void main(String[] args) {
+
+        int[] arr = {10, 50, 30, 80, 60, 80};
+
+        Integer largest = null;
+        Integer secondLargest = null;
+
+        for (int num : arr) {
+
+            if (largest == null || num > largest) {
+
+                secondLargest = largest;
+                largest = num;
+
+            } else if (num != largest &&
+                    (secondLargest == null || num > secondLargest)) {
+
+                secondLargest = num;
+            }
+        }
+
+        if (secondLargest == null) {
+            System.out.println("Second largest element does not exist");
+        } else {
+            System.out.println("Second largest element: " + secondLargest);
+        }
+    }
+}
+
+Output:
+Second largest element: 60
+
+Time Complexity: O(n).
+8. Java Program to Print the Third Largest Element Without Using a Sorting Algorithm
+Approach: Maintain three variables representing the largest, second-largest and third-largest distinct elements.
+public class ThirdLargest {
+    public static void main(String[] args) {
+
+        int[] arr = {10, 50, 30, 80, 60, 90, 80};
+
+        Integer first = null;
+        Integer second = null;
+        Integer third = null;
+
+        for (int num : arr) {
+
+            if (first != null && num == first ||
+                second != null && num == second ||
+                third != null && num == third) {
+                continue;
+            }
+
+            if (first == null || num > first) {
+
+                third = second;
+                second = first;
+                first = num;
+
+            } else if (second == null || num > second) {
+
+                third = second;
+                second = num;
+
+            } else if (third == null || num > third) {
+
+                third = num;
+            }
+        }
+
+        if (third == null) {
+            System.out.println("Third largest distinct element does not exist");
+        } else {
+            System.out.println("Third largest element: " + third);
+        }
+    }
+}
+
+Output:
+Third largest element: 60
+
+Time Complexity: O(n).
+9. Java Program to Sort Elements in an Array Using Bubble Sort
+Approach: Compare adjacent elements and swap them if they are in the wrong order. Repeat until the array is sorted.
+import java.util.Arrays;
+
+public class BubbleSort {
+    public static void main(String[] args) {
+
+        int[] arr = {50, 20, 40, 10, 30};
+
+        int n = arr.length;
+
+        for (int i = 0; i < n - 1; i++) {
+
+            boolean swapped = false;
+
+            for (int j = 0; j < n - i - 1; j++) {
+
+                if (arr[j] > arr[j + 1]) {
+
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+
+                    swapped = true;
+                }
+            }
+
+            if (!swapped) {
+                break;
+            }
+        }
+
+        System.out.println("Sorted array: " + Arrays.toString(arr));
+    }
+}
+
+Output:
+Sorted array: [10, 20, 30, 40, 50]
+
+Time Complexity:
+- Best case: O(n) with the optimization.
+- Average case: O(n²).
+- Worst case: O(n²).
+Space Complexity: O(1).
+10. Java Program to Sort Elements in an Array Using Merge Sort
+Approach: Merge Sort follows the Divide and Conquer technique.
+1. Divide the array into two halves.
+2. Recursively sort both halves.
+3. Merge the sorted halves into a single sorted array.
+import java.util.Arrays;
+
+public class MergeSort {
+
+    public static void mergeSort(int[] arr, int left, int right) {
+
+        if (left < right) {
+
+            int mid = left + (right - left) / 2;
+
+            mergeSort(arr, left, mid);
+
+            mergeSort(arr, mid + 1, right);
+
+            merge(arr, left, mid, right);
+        }
+    }
+
+    public static void merge(int[] arr, int left, int mid, int right) {
+
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+
+        int[] leftArray = new int[n1];
+        int[] rightArray = new int[n2];
+
+        for (int i = 0; i < n1; i++) {
+            leftArray[i] = arr[left + i];
+        }
+
+        for (int j = 0; j < n2; j++) {
+            rightArray[j] = arr[mid + 1 + j];
+        }
+
+        int i = 0;
+        int j = 0;
+        int k = left;
+
+        while (i < n1 && j < n2) {
+
+            if (leftArray[i] <= rightArray[j]) {
+                arr[k++] = leftArray[i++];
+            } else {
+                arr[k++] = rightArray[j++];
+            }
+        }
+
+        while (i < n1) {
+            arr[k++] = leftArray[i++];
+        }
+
+        while (j < n2) {
+            arr[k++] = rightArray[j++];
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {50, 20, 40, 10, 30};
+
+        mergeSort(arr, 0, arr.length - 1);
+
+        System.out.println("Sorted array: " + Arrays.toString(arr));
+    }
+}
+
+Output:
+Sorted array: [10, 20, 30, 40, 50]
+
+Time Complexity:
+- Best case: O(n log n).
+- Average case: O(n log n).
+- Worst case: O(n log n).
+Space Complexity: O(n).
+11. Java Program to Make Use of Methods in the Arrays Class
+The Arrays class belongs to the java.util package. It provides utility methods for sorting, searching, comparing, copying, filling and manipulating arrays.
+import java.util.Arrays;
+
+public class ArraysClassMethods {
+
+    public static void main(String[] args) {
+
+        int[] arr = {50, 20, 40, 10, 30};
+
+        // 1. toString() - Converts array into readable String
+        System.out.println("Original array: " + Arrays.toString(arr));
+
+        // 2. sort() - Sorts the array
+        Arrays.sort(arr);
+        System.out.println("Sorted array: " + Arrays.toString(arr));
+
+        // 3. parallelSort() - Sorts using parallel sorting where appropriate
+        int[] arr2 = {90, 40, 70, 20, 10};
+        Arrays.parallelSort(arr2);
+        System.out.println("Parallel sorted: " + Arrays.toString(arr2));
+
+        // 4. binarySearch() - Searches an element in a sorted array
+        int index = Arrays.binarySearch(arr, 30);
+        System.out.println("Index of 30: " + index);
+
+        // 5. equals() - Compares two arrays
+        int[] arr3 = {10, 20, 30, 40, 50};
+        System.out.println("Arrays equal: " + Arrays.equals(arr, arr3));
+
+        // 6. copyOf() - Copies an array with specified length
+        int[] copy = Arrays.copyOf(arr, 7);
+        System.out.println("Copied array: " + Arrays.toString(copy));
+
+        // 7. copyOfRange() - Copies a specified range
+        int[] range = Arrays.copyOfRange(arr, 1, 4);
+        System.out.println("Range copy: " + Arrays.toString(range));
+
+        // 8. fill() - Assigns the same value to all elements
+        int[] filled = new int[5];
+        Arrays.fill(filled, 100);
+        System.out.println("Filled array: " + Arrays.toString(filled));
+
+        // 9. compare() - Lexicographically compares two arrays
+        int result = Arrays.compare(arr, arr3);
+        System.out.println("Comparison result: " + result);
+
+        // 10. mismatch() - Finds the first differing index
+        int mismatchIndex = Arrays.mismatch(arr, arr3);
+        System.out.println("Mismatch index: " + mismatchIndex);
+
+        // 11. hashCode() - Returns array hash code
+        System.out.println("Array hash code: " + Arrays.hashCode(arr));
+
+        // 12. setAll() - Sets elements using an index-based generator
+        int[] generated = new int[5];
+        Arrays.setAll(generated, i -> i * 10);
+        System.out.println("Generated array: " + Arrays.toString(generated));
+    }
+}
+
+Output:
+Original array: [50, 20, 40, 10, 30]
+Sorted array: [10, 20, 30, 40, 50]
+Parallel sorted: [10, 20, 40, 70, 90]
+Index of 30: 2
+Arrays equal: true
+Copied array: [10, 20, 30, 40, 50, 0, 0]
+Range copy: [20, 30, 40]
+Filled array: [100, 100, 100, 100, 100]
+Comparison result: 0
+Mismatch index: -1
+Array hash code: [JVM-dependent value]
+Generated array: [0, 10, 20, 30, 40]
