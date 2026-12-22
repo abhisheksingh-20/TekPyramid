@@ -1,0 +1,533 @@
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.IOException;
+
+public class StringPrograms {
+
+    public static void main(String[] args) throws IOException {
+
+        // 1. Count punctuation characters
+        String str1 = "Hello, World! How are you?";
+        countPunctuation(str1);
+
+        // 2. Count vowels
+        String str2 = "Hello World";
+        countVowels(str2);
+
+        // 3. Count consonants
+        String str3 = "Hello World";
+        countConsonants(str3);
+
+        // 4. Check whether two strings are anagrams
+        String str4 = "Listen";
+        String str5 = "Silent";
+        checkAnagram(str4, str5);
+
+        // 5. Divide a string into N parts
+        String str6 = "ABCDEFGHIJ";
+        divideString(str6, 3);
+
+        // 6. Find all subsets (contiguous substrings) of a string
+        String str7 = "FUN";
+        findSubsets(str7);
+
+        // 7. Find maximum and minimum occurring characters
+        String str8 = "programming";
+        findMaxMinOccurrence(str8);
+
+        // 8. Replace spaces with a specific character
+        String str9 = "Java is a programming language";
+        replaceSpaces(str9, '-');
+
+        // 9. Toggle lowercase and uppercase characters
+        String str10 = "Java PROGRAMMING";
+        toggleCase(str10);
+
+        // 10. Check whether a string is palindrome
+        String str11 = "Madam";
+        checkPalindrome(str11);
+
+        // 11. Check whether one string is a rotation of another
+        String str12 = "ABCD";
+        String str13 = "CDAB";
+        checkRotation(str12, str13);
+
+        // 12. Reverse a string character by character
+        String str14 = "Programming";
+        reverseString(str14);
+
+        // 13. Reverse a string word by word
+        String str15 = "I Love Programming";
+        reverseWords(str15);
+
+        // 14. Print duplicate words in a string
+        String str16 = "Java is easy and Java is powerful";
+        printDuplicateWords(str16);
+
+        // 15. Find the most repeated word in a text file
+        // Pass the file path as a command-line argument.
+        // Example: java StringPrograms input.txt
+        if (args.length > 0) {
+            findMostRepeatedWord(args[0]);
+        } else {
+            System.out.println("Provide a text file path as a command-line argument.");
+        }
+    }
+
+    // ============================================================
+    // 1. Count the total number of punctuation characters in a string.
+    // Character.getType() identifies Unicode punctuation categories.
+    // The program checks every character and increments the count when punctuation is found.
+    // ============================================================
+
+    public static void countPunctuation(String str) {
+
+        int count = 0;
+
+        for (int i = 0; i < str.length(); i++) {
+
+            int type = Character.getType(str.charAt(i));
+
+            if (type == Character.CONNECTOR_PUNCTUATION
+                    || type == Character.DASH_PUNCTUATION
+                    || type == Character.START_PUNCTUATION
+                    || type == Character.END_PUNCTUATION
+                    || type == Character.INITIAL_QUOTE_PUNCTUATION
+                    || type == Character.FINAL_QUOTE_PUNCTUATION
+                    || type == Character.OTHER_PUNCTUATION) {
+
+                count++;
+            }
+        }
+
+        System.out.println("Total Punctuation Characters: " + count);
+    }
+
+    // ============================================================
+    // 2. Count the total number of vowels present in a string.
+    // The program checks each character after converting it to lowercase.
+    // A character is counted if it is a, e, i, o or u.
+    // ============================================================
+
+    public static void countVowels(String str) {
+
+        int count = 0;
+
+        str = str.toLowerCase();
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            if (ch == 'a' || ch == 'e' || ch == 'i'
+                    || ch == 'o' || ch == 'u') {
+
+                count++;
+            }
+        }
+
+        System.out.println("Total Vowels: " + count);
+    }
+
+    // ============================================================
+    // 3. Count the total number of consonants present in a string.
+    // The program considers only alphabetic characters.
+    // An alphabetic character that is not a vowel is counted as a consonant.
+    // ============================================================
+
+    public static void countConsonants(String str) {
+
+        int count = 0;
+
+        str = str.toLowerCase();
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            if (ch >= 'a' && ch <= 'z') {
+
+                if (ch != 'a' && ch != 'e' && ch != 'i'
+                        && ch != 'o' && ch != 'u') {
+
+                    count++;
+                }
+            }
+        }
+
+        System.out.println("Total Consonants: " + count);
+    }
+
+    // ============================================================
+    // 4. Check whether two strings are anagrams of each other.
+    // Anagrams contain the same characters but in a different order.
+    // The strings are normalized and their sorted character arrays are compared.
+    // ============================================================
+
+    public static void checkAnagram(String str1, String str2) {
+
+        str1 = str1.replaceAll("\\s+", "").toLowerCase();
+        str2 = str2.replaceAll("\\s+", "").toLowerCase();
+
+        if (str1.length() != str2.length()) {
+
+            System.out.println("Strings are not Anagrams.");
+            return;
+        }
+
+        char[] arr1 = str1.toCharArray();
+        char[] arr2 = str2.toCharArray();
+
+        Arrays.sort(arr1);
+        Arrays.sort(arr2);
+
+        if (Arrays.equals(arr1, arr2)) {
+            System.out.println("Strings are Anagrams.");
+        } else {
+            System.out.println("Strings are not Anagrams.");
+        }
+    }
+
+    // ============================================================
+    // 5. Divide a string into N approximately equal parts.
+    // The string length is divided by N to determine the base part size.
+    // Any remaining characters are distributed among the first few parts.
+    // ============================================================
+
+    public static void divideString(String str, int n) {
+
+        if (n <= 0 || n > str.length()) {
+            System.out.println("Invalid number of parts.");
+            return;
+        }
+
+        int length = str.length();
+        int partSize = length / n;
+        int remainder = length % n;
+
+        int start = 0;
+
+        System.out.println("Divided String:");
+
+        for (int i = 0; i < n; i++) {
+
+            int currentSize = partSize;
+
+            if (i < remainder) {
+                currentSize++;
+            }
+
+            int end = start + currentSize;
+
+            System.out.println(str.substring(start, end));
+
+            start = end;
+        }
+    }
+
+    // ============================================================
+    // 6. Find all subsets of a string as contiguous substrings.
+    // The program generates every possible non-empty contiguous substring.
+    // Two nested loops determine the starting and ending positions.
+    // ============================================================
+
+    public static void findSubsets(String str) {
+
+        System.out.println("All Subsets:");
+
+        for (int i = 0; i < str.length(); i++) {
+
+            for (int j = i + 1; j <= str.length(); j++) {
+
+                System.out.println(str.substring(i, j));
+            }
+        }
+    }
+
+    // ============================================================
+    // 7. Find the maximum and minimum occurring characters in a string.
+    // LinkedHashMap stores each character and its frequency.
+    // The program identifies the highest and lowest frequencies and prints all ties.
+    // ============================================================
+
+    public static void findMaxMinOccurrence(String str) {
+
+        Map<Character, Integer> frequencyMap = new LinkedHashMap<>();
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            if (!Character.isWhitespace(ch)) {
+                frequencyMap.put(ch, frequencyMap.getOrDefault(ch, 0) + 1);
+            }
+        }
+
+        if (frequencyMap.isEmpty()) {
+            System.out.println("String contains no characters to evaluate.");
+            return;
+        }
+
+        int max = Integer.MIN_VALUE;
+        int min = Integer.MAX_VALUE;
+
+        for (int frequency : frequencyMap.values()) {
+
+            max = Math.max(max, frequency);
+            min = Math.min(min, frequency);
+        }
+
+        System.out.println("Maximum Occurring Characters:");
+
+        for (Map.Entry<Character, Integer> entry : frequencyMap.entrySet()) {
+
+            if (entry.getValue() == max) {
+                System.out.println(entry.getKey() + " : " + entry.getValue());
+            }
+        }
+
+        System.out.println("Minimum Occurring Characters:");
+
+        for (Map.Entry<Character, Integer> entry : frequencyMap.entrySet()) {
+
+            if (entry.getValue() == min) {
+                System.out.println(entry.getKey() + " : " + entry.getValue());
+            }
+        }
+    }
+
+    // ============================================================
+    // 8. Replace spaces in a string with a specific character.
+    // The replace() method replaces every occurrence of a space.
+    // A new String containing the replaced characters is returned.
+    // ============================================================
+
+    public static void replaceSpaces(String str, char replacement) {
+
+        String result = str.replace(' ', replacement);
+
+        System.out.println("String after replacing spaces: " + result);
+    }
+
+    // ============================================================
+    // 9. Replace lowercase characters with uppercase and vice versa.
+    // Character.isLowerCase() and isUpperCase() identify character cases.
+    // StringBuilder efficiently constructs the resulting modified string.
+    // ============================================================
+
+    public static void toggleCase(String str) {
+
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            if (Character.isLowerCase(ch)) {
+                result.append(Character.toUpperCase(ch));
+
+            } else if (Character.isUpperCase(ch)) {
+                result.append(Character.toLowerCase(ch));
+
+            } else {
+                result.append(ch);
+            }
+        }
+
+        System.out.println("After Toggling Case: " + result);
+    }
+
+    // ============================================================
+    // 10. Determine whether a given string is a palindrome.
+    // A palindrome reads the same forward and backward.
+    // Two pointers compare characters from opposite ends of the string.
+    // ============================================================
+
+    public static void checkPalindrome(String str) {
+
+        int left = 0;
+        int right = str.length() - 1;
+
+        str = str.toLowerCase();
+
+        boolean isPalindrome = true;
+
+        while (left < right) {
+
+            if (str.charAt(left) != str.charAt(right)) {
+
+                isPalindrome = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+
+        if (isPalindrome) {
+            System.out.println("String is a Palindrome.");
+        } else {
+            System.out.println("String is not a Palindrome.");
+        }
+    }
+
+    // ============================================================
+    // 11. Determine whether one string is a rotation of another.
+    // Two strings must have equal lengths to be rotations of each other.
+    // Concatenating the first string with itself allows a substring check.
+    // ============================================================
+
+    public static void checkRotation(String str1, String str2) {
+
+        if (str1.length() == str2.length()
+                && (str1 + str1).contains(str2)) {
+
+            System.out.println("Strings are Rotations of each other.");
+
+        } else {
+
+            System.out.println("Strings are not Rotations of each other.");
+        }
+    }
+
+    // ============================================================
+    // 12. Reverse a string character by character.
+    // StringBuilder provides the built-in reverse() method.
+    // The original String remains unchanged because String is immutable.
+    // ============================================================
+
+    public static void reverseString(String str) {
+
+        StringBuilder result = new StringBuilder(str);
+
+        result.reverse();
+
+        System.out.println("Reversed String: " + result);
+    }
+
+    // ============================================================
+    // 13. Reverse a string word by word.
+    // The string is split into individual words using whitespace as a delimiter.
+    // The words are traversed from the last position to the first position.
+    // ============================================================
+
+    public static void reverseWords(String str) {
+
+        String[] words = str.trim().split("\\s+");
+
+        StringBuilder result = new StringBuilder();
+
+        for (int i = words.length - 1; i >= 0; i--) {
+
+            result.append(words[i]);
+
+            if (i != 0) {
+                result.append(" ");
+            }
+        }
+
+        System.out.println("Reversed Words: " + result);
+    }
+
+    // ============================================================
+    // 14. Print duplicate words present in a string.
+    // The string is split into individual words and converted to lowercase.
+    // LinkedHashMap tracks word frequencies while maintaining insertion order.
+    // Words occurring more than once are printed as duplicates.
+    // ============================================================
+
+    public static void printDuplicateWords(String str) {
+
+        Map<String, Integer> wordFrequency = new LinkedHashMap<>();
+
+        String[] words = str.toLowerCase().split("\\W+");
+
+        for (String word : words) {
+
+            if (!word.isEmpty()) {
+                wordFrequency.put(
+                        word,
+                        wordFrequency.getOrDefault(word, 0) + 1
+                );
+            }
+        }
+
+        System.out.println("Duplicate Words:");
+
+        boolean found = false;
+
+        for (Map.Entry<String, Integer> entry : wordFrequency.entrySet()) {
+
+            if (entry.getValue() > 1) {
+
+                System.out.println(
+                        entry.getKey() + " : " + entry.getValue()
+                );
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No duplicate words found.");
+        }
+    }
+
+    // ============================================================
+    // 15. Find the most repeated word in a text file.
+    // Files.readString() reads the file contents into a String.
+    // A HashMap maintains word frequencies and identifies the most repeated word.
+    // ============================================================
+
+    public static void findMostRepeatedWord(String filePath) {
+
+        try {
+
+            String content = Files.readString(Path.of(filePath));
+
+            String[] words = content.toLowerCase().split("\\W+");
+
+            Map<String, Integer> wordFrequency = new LinkedHashMap<>();
+
+            for (String word : words) {
+
+                if (!word.isEmpty()) {
+
+                    wordFrequency.put(
+                            word,
+                            wordFrequency.getOrDefault(word, 0) + 1
+                    );
+                }
+            }
+
+            if (wordFrequency.isEmpty()) {
+                System.out.println("The file contains no words.");
+                return;
+            }
+
+            String mostRepeatedWord = null;
+            int maxFrequency = 0;
+
+            for (Map.Entry<String, Integer> entry : wordFrequency.entrySet()) {
+
+                if (entry.getValue() > maxFrequency) {
+
+                    mostRepeatedWord = entry.getKey();
+                    maxFrequency = entry.getValue();
+                }
+            }
+
+            System.out.println("Most Repeated Word: " + mostRepeatedWord);
+            System.out.println("Frequency: " + maxFrequency);
+
+        } catch (IOException e) {
+
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+    }
+}
