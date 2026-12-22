@@ -1,0 +1,114 @@
+public class NumberSystemPrograms {
+
+    public static void main(String[] args) {
+
+        // 1. Check whether a number is a palindrome
+        int num1 = 1221;
+        checkPalindrome(num1);
+
+        // 2. Find the largest among five numbers
+        int a = 25, b = 78, c = 12, d = 95, e = 43;
+        findLargest(a, b, c, d, e);
+
+        // 3. Check whether a number is an Armstrong number
+        int num2 = 153;
+        checkArmstrong(num2);
+    }
+
+    // ============================================================
+    // 1. Check whether a given number is a palindrome.
+    // A palindrome number remains the same when its digits are reversed.
+    // The program reverses the number and compares it with the original value.
+    // ============================================================
+
+    public static void checkPalindrome(int num) {
+
+        int original = num;
+        int reverse = 0;
+
+        if (num < 0) {
+            System.out.println(original + " is not a Palindrome.");
+            return;
+        }
+
+        while (num > 0) {
+
+            int digit = num % 10;
+
+            reverse = reverse * 10 + digit;
+
+            num = num / 10;
+        }
+
+        if (original == reverse) {
+            System.out.println(original + " is a Palindrome.");
+        } else {
+            System.out.println(original + " is not a Palindrome.");
+        }
+    }
+
+    // ============================================================
+    // 2. Find the largest among five numbers.
+    // The first number is initially considered the largest.
+    // Each remaining number is compared with the current largest value.
+    // ============================================================
+
+    public static void findLargest(int a, int b, int c, int d, int e) {
+
+        int largest = a;
+
+        if (b > largest) {
+            largest = b;
+        }
+
+        if (c > largest) {
+            largest = c;
+        }
+
+        if (d > largest) {
+            largest = d;
+        }
+
+        if (e > largest) {
+            largest = e;
+        }
+
+        System.out.println("Largest Number: " + largest);
+    }
+
+    // ============================================================
+    // 3. Check whether a given number is an Armstrong number.
+    // An Armstrong number equals the sum of its digits raised to the number of digits.
+    // Each digit is extracted, raised to the required power and added to the sum.
+    // ============================================================
+
+    public static void checkArmstrong(int num) {
+
+        if (num < 0) {
+            System.out.println(num + " is not an Armstrong Number.");
+            return;
+        }
+
+        int original = num;
+        int temp = num;
+
+        int digits = String.valueOf(num).length();
+
+        int sum = 0;
+
+        while (temp > 0) {
+
+            int digit = temp % 10;
+
+            sum += (int) Math.pow(digit, digits);
+
+            temp = temp / 10;
+        }
+
+        if (original == sum) {
+            System.out.println(original + " is an Armstrong Number.");
+        } else {
+            System.out.println(original + " is not an Armstrong Number.");
+        }
+    }
+}
